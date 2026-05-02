@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.pe.yapez_sales.core.client.CatalogClient;
@@ -28,6 +30,11 @@ public class OrderServiceImpl implements OrderService {
     @Override
     public List<Order> getAllOrder() {
         return orderRepository.findAll();
+    }
+
+    @Override
+    public Page<Order> getPaginatedOrders(Pageable pageable) {
+        return orderRepository.findAll(pageable);
     }
 
     @Override
