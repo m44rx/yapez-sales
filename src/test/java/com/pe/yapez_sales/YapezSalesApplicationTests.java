@@ -9,5 +9,4 @@ class YapezSalesApplicationTests {
 	@Test
 	void contextLoads() {
 	}
-
 }
